@@ -46,7 +46,9 @@ export default function App() {
     const old = shotsRef.current;
     shotsRef.current = next;
     setShots(next);
-    setTimeout(() => releasePhotos(old), 0); // 화면이 바뀐 뒤 해제
+    // next에 포함된 비트맵은 아직 쓰이므로 제외하고 해제
+    const nextSet = new Set(next);
+    setTimeout(() => releasePhotos(old.filter(b => !nextSet.has(b))), 0);
   }, []);
 
   const needsConfirm = (s: Screen) => (s === 'shoot' ? !!shootControl.current?.hasShots() : shotsRef.current.length > 0);
