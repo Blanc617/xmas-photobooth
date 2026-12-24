@@ -11,6 +11,6 @@ export const poses: Pose[] = [
   { id: 4, name: '손하트', description: '엄지와 검지로 작은 하트 만들기' },
   { id: 5, name: '볼콕', description: '양 볼에 검지 콕 찌르기' },
   { id: 6, name: '꽃받침', description: '두 손으로 얼굴 받치기' },
-  { id: 7, name: '엄지척', description: '엄지 올리기' },
-  { id: 8, name: '하트', description: '손으로 하트 만들고 활짝 웃기' },
+  { id: 7, name: '볼하트', description: '볼 옆에 손가락으로 하트 만들기' },
+  { id: 8, name: '함께 하트', description: '두 팔로 큰 하트 만들기' },
 ];

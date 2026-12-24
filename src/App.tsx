@@ -9,6 +9,7 @@ import { UploadError, readPhotos } from './save/upload';
 import Decorate from './screens/Decorate';
 import Entrance from './screens/Entrance';
 import Print from './screens/Print';
+import Select from './screens/Select';
 import Shoot, { type ShootControl } from './screens/Shoot';
 import type { Options, Screen, Source } from './types';
 import { useViewport } from './viewport';
@@ -64,10 +65,17 @@ export default function App() {
     };
   }, []);
 
-  const finish = (photos: ImageBitmap[], from: Source) => {
+  // 8장 촬영 완료 → 선택 화면
+  const afterShoot = (photos: ImageBitmap[], from: Source) => {
     keepShots(photos);
     setSource(from);
-    setOptions((o) => ({ ...o, layout: photos.length === 4 ? '1' : 'both', rotation: 0 }));
+    push('select');
+  };
+
+  // 4장 선택 완료 → 인화 화면
+  const finish = (photos: ImageBitmap[]) => {
+    keepShots(photos);
+    setOptions((o) => ({ ...o, layout: '1', rotation: 0 }));
     push('print');
   };
 
@@ -81,7 +89,15 @@ export default function App() {
     }
     setReading(true);
     try {
-      finish(await readPhotos(files), 'upload');
+      const photos = await readPhotos(files);
+      if (photos.length === 4) {
+        keepShots(photos);
+        setSource('upload');
+        setOptions((o) => ({ ...o, layout: '1', rotation: 0 }));
+        push('print');
+      } else {
+        afterShoot(photos, 'upload');
+      }
     } catch (e) {
       setNotice({
         title: '열 수 없는 사진이 있어요',
@@ -103,8 +119,15 @@ export default function App() {
         <Shoot
           isDemo={isDemo} control={shootControl} busy={reading}
           isBW={options.isBW} onBWChange={(v) => setOptions((o) => ({ ...o, isBW: v }))}
-          onDone={(s) => finish(s, isDemo ? 'demo' : 'camera')}
+          onDone={(s) => afterShoot(s, isDemo ? 'demo' : 'camera')}
           onExit={() => leaveTo('entrance')} onFiles={handleFiles}
+        />
+      )}
+      {screen === 'select' && (
+        <Select
+          shots={shots}
+          onDone={finish}
+          onBack={() => leaveTo('shoot')}
         />
       )}
       {screen === 'print' && <Print shots={shots} options={options} onNext={() => replace('decorate')} />}

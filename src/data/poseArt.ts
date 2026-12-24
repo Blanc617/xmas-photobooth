@@ -92,17 +92,14 @@ const art: Record<number, () => string> = {
   6: () => body('#EFE1C6', R) + head('happy', 'smile', 0)
     + both('M56 152L52 122L70 100', 13, '#EFE1C6') + palm(69, 90, -14, 1, 1.05) + palm(131, 90, 14, -1, 1.05)
     + line('M36 58l3 6 6 1-5 4 2 7-6-4-6 4 2-7-5-4 6-1zM164 58l3 6 6 1-5 4 2 7-6-4-6 4 2-7-5-4 6-1z', 2, Y),
-  7: () => body(R, B) + head('happy', 'big', 5)
-    + tube('M58 130L56 148', 13, R)
-    + tube('M142 130L158 96', 13, R)
-    + `<rect x="146" y="68" width="24" height="22" rx="5" fill="${SKIN}" stroke="${INK}" stroke-width="2.6"/>`
-    + tube('M146 74L140 50', 11, SKIN)
-    + line('M150 68v20M157 66v22M163 68v20', 1.8)
-    + line('M172 42l5-9M182 56l9-3M174 68l9 3', 2.2, Y),
-  8: () => body(B, R) + head('happy', 'big', 0) + both('M56 138L58 150L80 136', 13, B)
-    + `<path d="M100 150C74 134 78 112 91 112c6 0 9 5 9 9 0-4 3-9 9-9 13 0 17 22-9 38z" fill="none" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>
-       <path d="M100 150C74 134 78 112 91 112c6 0 9 5 9 9 0-4 3-9 9-9 13 0 17 22-9 38z" fill="#C93A44" stroke="${SKIN}" stroke-width="7" stroke-linejoin="round"/>`
-    + line('M34 44c-7-5-6-11-2-11 2 0 2 2 2 3 0-1 0-3 2-3 4 0 5 6-2 11zM166 34c-7-5-6-11-2-11 2 0 2 2 2 3 0-1 0-3 2-3 4 0 5 6-2 11z', 2.4, R),
+  7: () => body(R, B) + head('happy', 'smile', 5)
+    + tube('M58 130L60 148', 13, R)
+    + tube('M142 130L152 88', 13, R)
+    + `<path d="M152 70C142 58 144 46 152 54c8-8 10 4 0 16z" fill="none" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>`
+    + `<path d="M152 70C142 58 144 46 152 54c8-8 10 4 0 16z" fill="#C93A44" stroke="${SKIN}" stroke-width="4.5" stroke-linejoin="round"/>`,
+  8: () => body(B, R) + head('happy', 'big', 0)
+    + `<path d="M58 128 C22 92 22 48 62 40 C80 36 92 48 100 60 C108 48 120 36 138 40 C178 48 178 92 142 128" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="M58 128 C22 92 22 48 62 40 C80 36 92 48 100 60 C108 48 120 36 138 40 C178 48 178 92 142 128" fill="none" stroke="${R}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`,
 };
 
 export function poseSvg(id: number, size = ''): string {

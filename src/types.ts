@@ -1,4 +1,4 @@
-export type Screen = 'entrance' | 'shoot' | 'print' | 'decorate';
+export type Screen = 'entrance' | 'shoot' | 'select' | 'print' | 'decorate';
 export type Source = 'camera' | 'upload' | 'demo';
 export type Ratio = '9:16' | '4:5';
 export type Layout = '1' | '2' | 'both';
