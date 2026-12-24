@@ -203,8 +203,34 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
 @media (min-height: 730px) {
   .thumbs { grid-template-columns: repeat(4, 1fr); gap: 6px; width: min(100%, calc((100dvh - 590px) * 2)); min-width: 270px; margin-inline: auto; }
 }
-.shoot-actions { display: flex; gap: 10px; width: 100%; max-width: 440px; margin: auto 0 14px; }
+.shoot-actions { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; max-width: 440px; margin: auto 0 14px; }
 .shoot-actions .btn { flex: 1; min-height: 54px; padding-inline: .5rem; }
+
+/* 흑백/컬러 토글 */
+.bw-toggle {
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(246,236,217,.4);
+  flex: 1;
+}
+.bw-btn {
+  flex: 1;
+  min-height: 54px;
+  background: transparent;
+  border: none;
+  color: var(--cream);
+  font-family: var(--font-ko);
+  font-size: .95rem;
+  cursor: pointer;
+  opacity: .6;
+  transition: background .15s, opacity .15s;
+}
+.bw-btn.active {
+  background: rgba(246,236,217,.18);
+  opacity: 1;
+  font-weight: 700;
+}
 .shoot .btn-secondary { background: rgba(60, 5, 14, .6); }
 .btn-start { font-size: 1.15rem; }
 

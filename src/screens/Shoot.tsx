@@ -20,6 +20,8 @@ interface Props {
   isDemo: boolean;
   control: RefObject<ShootControl | null>;
   busy: boolean;
+  isBW: boolean;
+  onBWChange: (v: boolean) => void;
   onDone: (shots: ImageBitmap[]) => void;
   onExit: () => void;
   onFiles: (files: File[]) => void;
@@ -37,7 +39,7 @@ function Thumb({ shot }: { shot: ImageBitmap }) {
   return <canvas ref={ref} width={109} height={87} />;
 }
 
-export default function Shoot({ isDemo, control, busy, onDone, onExit, onFiles }: Props) {
+export default function Shoot({ isDemo, control, busy, isBW, onBWChange, onDone, onExit, onFiles }: Props) {
   const [phase, setPhase] = useState<Phase>(isDemo ? 'ready' : 'loading');
   const [error, setError] = useState<CameraErrorKind>('denied');
   const [shots, setShots] = useState<ImageBitmap[]>([]);
@@ -308,6 +310,20 @@ export default function Shoot({ isDemo, control, busy, onDone, onExit, onFiles }
         ) : (
           <>
             <button className="btn btn-secondary" onClick={() => setShowAll(true)}>포즈 모두 보기</button>
+            <div className="bw-toggle" role="group" aria-label="사진 색">
+              <button
+                type="button"
+                className={`bw-btn${isBW ? ' active' : ''}`}
+                aria-pressed={isBW}
+                onClick={() => onBWChange(true)}
+              >흑백</button>
+              <button
+                type="button"
+                className={`bw-btn${!isBW ? ' active' : ''}`}
+                aria-pressed={!isBW}
+                onClick={() => onBWChange(false)}
+              >컬러</button>
+            </div>
             <button
               className="btn btn-primary btn-start" disabled={phase !== 'ready'}
               onClick={() => {

@@ -102,6 +102,7 @@ export default function App() {
       {screen === 'shoot' && (
         <Shoot
           isDemo={isDemo} control={shootControl} busy={reading}
+          isBW={options.isBW} onBWChange={(v) => setOptions((o) => ({ ...o, isBW: v }))}
           onDone={(s) => finish(s, isDemo ? 'demo' : 'camera')}
           onExit={() => leaveTo('entrance')} onFiles={handleFiles}
         />
