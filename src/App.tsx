@@ -24,7 +24,7 @@ const defaultOptions = (): Options => ({
   frameId: 'classic-white',
   ratio: '9:16',
   layout: 'both',
-  isBW: true,
+  isBW: false,
   message: 'Merry Christmas',
   memo: today(),
   rotation: 0,
