@@ -287,3 +287,157 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
 }
 
 @keyframes soft-flash { 0% { opacity: .3; } 100% { opacity: 0; } }
+
+/* ===== 입장 화면 ===== */
+.entrance {
+  background: var(--navy);
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20px;
+  overflow: hidden;
+}
+
+.snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: 0.7;
+  animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+  to { transform: translateY(110dvh) rotate(360deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { animation: none; opacity: 0.3; top: 30%; }
+}
+
+.booth-wrap {
+  position: relative;
+  width: min(280px, 72vw);
+  flex-shrink: 0;
+}
+.booth-svg { width: 100%; height: auto; display: block; }
+
+.curtain { transition: transform 1.2s cubic-bezier(.4,0,.2,1); }
+.curtain-left.opening { transform: translateX(-90px); }
+.curtain-right.opening { transform: translateX(90px); }
+@media (prefers-reduced-motion: reduce) {
+  .curtain { transition-duration: 0.2s; }
+}
+
+.bulb { animation: bulb-blink 2.4s ease-in-out infinite; }
+.bulb-1 { animation-delay: .6s; }
+.bulb-2 { animation-delay: 1.2s; }
+@keyframes bulb-blink {
+  0%, 90%, 100% { opacity: 1; }
+  93% { opacity: 0.1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; }
+}
+
+.curtain-btn {
+  position: absolute;
+  left: 19.6%;
+  top: 47.6%;
+  width: 60.7%;
+  height: 33.3%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.curtain-btn:focus-visible { outline: 2px solid var(--gold); }
+
+.entrance-title {
+  font-family: var(--font-en);
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  color: var(--gold);
+  text-align: center;
+  margin: 12px 0 4px;
+  line-height: 1.2;
+}
+
+.entrance-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  width: 100%;
+  max-width: 360px;
+}
+.entrance-enter { width: 100%; }
+.entrance-notice {
+  font-size: .8rem;
+  color: var(--cream);
+  opacity: .6;
+  text-align: center;
+}
+
+.inapp-warn { background: var(--navy); justify-content: center; align-items: center; }
+.inapp-box { max-width: 320px; padding: 2rem; text-align: center; display: flex; flex-direction: column; gap: 1rem; }
+.inapp-title { font-family: var(--font-ko); font-size: 1.3rem; color: var(--gold); }
+.inapp-desc { font-family: var(--font-ko); color: var(--cream); line-height: 1.6; }
+.inapp-hint { font-size: .85rem; color: var(--cream); opacity: .6; }
+
+/* ===== 인화 화면 ===== */
+.print {
+  background: var(--green);
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+.print-label {
+  font-family: var(--font-ko);
+  font-size: 1.1rem;
+  color: var(--cream);
+  opacity: 0.8;
+  letter-spacing: .1em;
+}
+.print-hint {
+  font-family: var(--font-ko);
+  font-size: .8rem;
+  color: var(--cream);
+  opacity: 0.5;
+}
+.print-next { pointer-events: auto; }
+
+.print-strips {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.print-strip-wrap {
+  box-shadow: 4px 6px 20px rgba(0,0,0,.5);
+}
+.strip-wrap-0 { transform: rotate(-2deg); }
+.strip-wrap-1 { transform: rotate(2deg); margin-top: 20px; }
+
+.print-strip-wrap.drop {
+  animation: strip-drop 4s cubic-bezier(.2,.8,.3,1) forwards;
+}
+.strip-wrap-1.drop { animation-name: strip-drop-right; animation-delay: .4s; opacity: 0; }
+@keyframes strip-drop {
+  from { opacity: 0; transform: translateY(-80px) rotate(-2deg); }
+  20% { opacity: 1; }
+  to { opacity: 1; transform: translateY(0) rotate(-2deg); }
+}
+@keyframes strip-drop-right {
+  from { opacity: 0; transform: translateY(-80px) rotate(2deg); }
+  20% { opacity: 1; }
+  to { opacity: 1; transform: translateY(0) rotate(2deg); }
+}
+
+.print-strip-wrap.dropped { opacity: 1; }
+.dropped.strip-wrap-0 { transform: rotate(-2deg); }
+.dropped.strip-wrap-1 { transform: rotate(2deg); margin-top: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .print-strip-wrap.drop { animation: none; opacity: 1; }
+}
