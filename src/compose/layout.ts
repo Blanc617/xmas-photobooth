@@ -9,6 +9,20 @@ export function canvasSize(ratio: Ratio, scale = 1) {
 
 export const STRIP_W = 500;
 export const STRIP_H = 1628;
+export const PHOTO_W = 436;
+export const PHOTO_H = 349;
+export const PHOTO_X = 32;
+export const PHOTO_Y = 32;
+export const PHOTO_GAP = 20;
+export const FOOTER_H = 140;
+
+/** 원본에서 목표 비율에 맞는 가운데 영역 */
+export function coverCrop(sw: number, sh: number, tw: number, th: number) {
+  const k = Math.min(sw / tw, sh / th);
+  const w = tw * k;
+  const h = th * k;
+  return { x: (sw - w) / 2, y: (sh - h) / 2, w, h };
+}
 
 export interface StripPlacement {
   x: number;

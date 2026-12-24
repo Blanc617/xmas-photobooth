@@ -23,17 +23,18 @@
 - 단위 테스트 8개 통과 (vitest)
 - index.html: lang=ko, OG 태그, noindex, viewport-fit=cover
 
+### 2단계: Canvas 합성 — 사진줄 · 프레임 4종 · 배경지 8종 ✅
+
+- [x] `compose/strip.ts` — 사진줄 그리기 (500×1628, 사진 4장, 하단 문구/메모)
+- [x] `compose/papers.ts` — 배경지 8종 패턴 (CSS/Canvas로 직접 제작)
+- [x] `compose/frames.ts` — 프레임 4종 테두리와 장식
+- [x] `compose/render.ts` — 전체 합성 (배경 → 사진줄 배치 → 흑백 변환)
+- [x] 미리보기(소)/저장본(대) 같은 함수, 배경지 캐시
+- 확인용 모음 이미지: `node e2e/contact-sheet.mjs <개발 서버 주소> <폴더>`
+
 ---
 
 ## 남은 작업
-
-### 2단계: Canvas 합성 — 사진줄 · 프레임 4종 · 배경지 8종
-
-- [ ] `compose/strip.ts` — 사진줄 그리기 (500×1628, 사진 4장, 하단 문구/메모)
-- [ ] `compose/papers.ts` — 배경지 8종 패턴 (CSS/Canvas로 직접 제작)
-- [ ] `compose/frames.ts` — 프레임 4종 테두리와 장식
-- [ ] `compose/render.ts` — 전체 합성 (배경 → 사진줄 배치 → 흑백 변환)
-- [ ] 미리보기(소)/저장본(대) 같은 함수, 배경지 캐시
 
 ### 3단계: 카메라와 8컷 자동 촬영
 
