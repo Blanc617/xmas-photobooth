@@ -497,10 +497,15 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
   border-radius: 6px;
   overflow: hidden;
   border: 3px solid transparent;
-  transition: border-color .15s;
+  transition: border-color .15s, box-shadow .15s;
 }
 .sel-thumb canvas { display: block; width: 100%; height: auto; }
-.sel-thumb.sel-picked { border-color: var(--gold); }
+.sel-thumb.sel-picked {
+  border-color: var(--gold);
+  border-width: 4px;
+  box-shadow: 0 0 0 2px var(--wine), inset 0 0 0 1px rgba(217,174,95,.4);
+}
+.sel-thumb.sel-picked canvas { opacity: .88; }
 .sel-order {
   position: absolute;
   top: 6px; left: 6px;
