@@ -209,10 +209,11 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
 /* 흑백/컬러 토글 */
 .bw-toggle {
   display: flex;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1.5px solid rgba(246,236,217,.4);
+  border: 2px solid var(--gold);
   flex: 1;
+  background: rgba(0,0,0,.3);
 }
 .bw-btn {
   flex: 1;
@@ -221,13 +222,16 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
   border: none;
   color: var(--cream);
   font-family: var(--font-ko);
-  font-size: .95rem;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  opacity: .6;
-  transition: background .15s, opacity .15s;
+  opacity: .5;
+  transition: background .15s, opacity .15s, color .15s;
+  letter-spacing: .03em;
 }
 .bw-btn.active {
-  background: rgba(246,236,217,.18);
+  background: var(--gold);
+  color: var(--dark);
   opacity: 1;
   font-weight: 700;
 }
