@@ -19,7 +19,9 @@ export function useViewport() {
         root.style.removeProperty('--vh');
         root.style.removeProperty('--vtop');
       }
-      root.classList.toggle('typing', typing && vv.height < 560);
+      const small = typing && vv.height < 560;
+      root.classList.toggle('typing', small);
+      if (small) el.scrollIntoView({ block: 'nearest' });
     };
     const later = () => setTimeout(sync, 50);
     vv.addEventListener('resize', sync);
