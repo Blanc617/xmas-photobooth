@@ -65,17 +65,36 @@ export default function Entrance({ isDemo, busy, onEnter, onFiles }: Props) {
 
       {/* 상단 타이틀 */}
       <div className="entrance-header" aria-label="Merry Mini Christmas">
-        {/* 왼쪽 — 루돌프 뿔 */}
-        <svg className="deco deco-left" viewBox="0 0 60 54" aria-hidden="true">
-          {/* 뿔 */}
-          <path d="M38 50 Q30 30 20 20 Q12 10 8 4" stroke="#8B4513" strokeWidth="3.5" fill="none" strokeLinecap="round"/>
-          <path d="M20 20 Q10 18 4 22" stroke="#8B4513" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-          <path d="M26 32 Q16 32 10 38" stroke="#8B4513" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-          <path d="M8 4 Q2 6 2 12" stroke="#8B4513" strokeWidth="2" fill="none" strokeLinecap="round"/>
-          <path d="M8 4 Q14 2 16 8" stroke="#8B4513" strokeWidth="2" fill="none" strokeLinecap="round"/>
-          {/* 루돌프 코 */}
-          <circle cx="40" cy="50" r="5" fill="#e84040" opacity="0.9"/>
-          <circle cx="38" cy="48" r="1.5" fill="white" opacity="0.5"/>
+        {/* 왼쪽 — 루돌프 */}
+        <svg className="deco deco-left" viewBox="0 0 60 72" aria-hidden="true">
+          {/* 왼쪽 뿔 */}
+          <path d="M22 34 Q17 22 12 13 Q9 7 8 2" stroke="#6B3A2A" strokeWidth="3" fill="none" strokeLinecap="round"/>
+          <path d="M12 13 Q6 11 4 17" stroke="#6B3A2A" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+          <path d="M8 2 Q4 2 3 7" stroke="#6B3A2A" strokeWidth="2" fill="none" strokeLinecap="round"/>
+          <path d="M8 2 Q12 1 13 6" stroke="#6B3A2A" strokeWidth="2" fill="none" strokeLinecap="round"/>
+          {/* 오른쪽 뿔 */}
+          <path d="M38 34 Q43 22 48 13 Q51 7 52 2" stroke="#6B3A2A" strokeWidth="3" fill="none" strokeLinecap="round"/>
+          <path d="M48 13 Q54 11 56 17" stroke="#6B3A2A" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+          <path d="M52 2 Q56 2 57 7" stroke="#6B3A2A" strokeWidth="2" fill="none" strokeLinecap="round"/>
+          <path d="M52 2 Q48 1 47 6" stroke="#6B3A2A" strokeWidth="2" fill="none" strokeLinecap="round"/>
+          {/* 귀 */}
+          <ellipse cx="9" cy="45" rx="6" ry="8" fill="#8B5E3C"/>
+          <ellipse cx="9" cy="45" rx="3.5" ry="5" fill="#C4866A"/>
+          <ellipse cx="51" cy="45" rx="6" ry="8" fill="#8B5E3C"/>
+          <ellipse cx="51" cy="45" rx="3.5" ry="5" fill="#C4866A"/>
+          {/* 얼굴 */}
+          <ellipse cx="30" cy="51" rx="21" ry="19" fill="#A06B3E"/>
+          <ellipse cx="30" cy="44" rx="13" ry="9" fill="#B07848" opacity="0.45"/>
+          {/* 눈 */}
+          <circle cx="22" cy="47" r="4" fill="#1a0a04"/>
+          <circle cx="38" cy="47" r="4" fill="#1a0a04"/>
+          <circle cx="23.5" cy="45.5" r="1.5" fill="white"/>
+          <circle cx="39.5" cy="45.5" r="1.5" fill="white"/>
+          {/* 빨간 코 */}
+          <circle cx="30" cy="56" r="8" fill="#e84040"/>
+          <circle cx="27" cy="53" r="2.5" fill="white" opacity="0.4"/>
+          {/* 입 */}
+          <path d="M23 64 Q30 69 37 64" stroke="#5a2010" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
         </svg>
 
         <h1 className="entrance-title-main">
@@ -84,16 +103,33 @@ export default function Entrance({ isDemo, busy, onEnter, onFiles }: Props) {
           <span className="title-xmas">Christmas</span>
         </h1>
 
-        {/* 오른쪽 — 산타 모자 */}
-        <svg className="deco deco-right" viewBox="0 0 60 54" aria-hidden="true">
-          {/* 모자 본체 */}
-          <path d="M14 38 Q22 10 32 4" stroke="#C8102E" strokeWidth="4" fill="none" strokeLinecap="round"/>
-          <path d="M14 38 Q28 36 44 40" stroke="#C8102E" strokeWidth="4" fill="none" strokeLinecap="round"/>
+        {/* 오른쪽 — 산타 */}
+        <svg className="deco deco-right" viewBox="0 0 60 72" aria-hidden="true">
+          {/* 모자 */}
+          <path d="M8 36 Q14 14 28 5 Q30 1 32 5 Q46 14 52 36 Z" fill="#C8102E"/>
+          <path d="M28 5 Q30 1 32 5 Q34 8 32 11 Q30 8 28 11 Q26 8 28 5 Z" fill="#E03050" opacity="0.6"/>
+          {/* 방울 */}
+          <circle cx="30" cy="3" r="5.5" fill="white"/>
+          <circle cx="28.5" cy="2" r="2" fill="#f0f0f0" opacity="0.7"/>
           {/* 모자 흰 띠 */}
-          <path d="M12 40 Q28 37 46 42" stroke="white" strokeWidth="5" fill="none" strokeLinecap="round"/>
-          <path d="M12 42 Q28 39 46 44" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/>
-          {/* 모자 꼭대기 방울 */}
-          <circle cx="32" cy="4" r="5" fill="white"/>
+          <rect x="6" y="32" width="48" height="8" rx="4" fill="white"/>
+          {/* 얼굴 */}
+          <circle cx="30" cy="53" r="17" fill="#FDDBB4"/>
+          {/* 볼 홍조 */}
+          <ellipse cx="16" cy="57" rx="7" ry="5" fill="#f4a0a0" opacity="0.6"/>
+          <ellipse cx="44" cy="57" rx="7" ry="5" fill="#f4a0a0" opacity="0.6"/>
+          {/* 눈 */}
+          <circle cx="23" cy="49" r="3.5" fill="#1a0a04"/>
+          <circle cx="37" cy="49" r="3.5" fill="#1a0a04"/>
+          <circle cx="24.2" cy="47.8" r="1.2" fill="white"/>
+          <circle cx="38.2" cy="47.8" r="1.2" fill="white"/>
+          {/* 코 */}
+          <circle cx="30" cy="55" r="3" fill="#e09080"/>
+          {/* 입 */}
+          <path d="M22 61 Q30 67 38 61" stroke="#8B4040" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+          {/* 수염 */}
+          <path d="M14 61 Q10 72 30 72 Q50 72 46 61 Q38 66 30 65 Q22 66 14 61 Z" fill="white"/>
+          <path d="M18 63 Q24 67 30 66 Q36 67 42 63" stroke="#e8e8e8" strokeWidth="1.2" fill="none"/>
         </svg>
       </div>
 
