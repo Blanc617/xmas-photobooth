@@ -30,13 +30,13 @@ interface Props {
 type Phase = 'loading' | 'ready' | 'running' | 'error';
 const TOTAL = poses.length;
 
-function Thumb({ shot }: { shot: ImageBitmap }) {
+function Thumb({ shot, isBW }: { shot: ImageBitmap; isBW: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current;
     c?.getContext('2d')?.drawImage(shot, 0, 0, c.width, c.height);
   }, [shot]);
-  return <canvas ref={ref} width={109} height={87} />;
+  return <canvas ref={ref} width={109} height={87} style={isBW ? { filter: 'grayscale(1) contrast(1.14)' } : undefined} />;
 }
 
 export default function Shoot({ isDemo, control, busy, isBW, onBWChange, onDone, onExit, onFiles }: Props) {
@@ -281,7 +281,7 @@ export default function Shoot({ isDemo, control, busy, isBW, onBWChange, onDone,
         <div className="viewfinder">
           {isDemo
             ? <div className="demo-view"><PoseArt id={pose.id} /></div>
-            : <video ref={video} playsInline muted autoPlay />}
+            : <video ref={video} playsInline muted autoPlay style={isBW ? { filter: 'grayscale(1) contrast(1.14)' } : undefined} />}
           {phase === 'loading' && <p className="view-note">카메라를 켜고 있어요</p>}
           {count > 0 && <b className="count" key={`${now}-${count}`} role="timer">{count}</b>}
           {flash > 0 && <i className="flash" key={flash} />}
@@ -293,7 +293,7 @@ export default function Shoot({ isDemo, control, busy, isBW, onBWChange, onDone,
         <ol className="thumbs">
           {poses.map((p, i) => (
             <li key={p.id} className={i === shots.length ? 'current' : ''}>
-              {shots[i] ? <Thumb shot={shots[i]} /> : <span>{i + 1}</span>}
+              {shots[i] ? <Thumb shot={shots[i]} isBW={isBW} /> : <span>{i + 1}</span>}
             </li>
           ))}
         </ol>

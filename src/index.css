@@ -181,8 +181,8 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
 .lamp.on { background: radial-gradient(circle at 35% 30%, #ffc3b5, #ee2b22 55%); box-shadow: 0 0 0 2px #b99a63, 0 0 12px 4px rgba(255, 50, 35, .65); animation: lamp 1s ease-in-out infinite alternate; }
 @keyframes lamp { to { filter: brightness(.72); } }
 .viewfinder { position: relative; aspect-ratio: 436 / 349; overflow: hidden; border-radius: 5px; background: #181212; box-shadow: 0 0 0 3px #40302a; }
-.viewfinder video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); filter: grayscale(1) contrast(1.14); }
-.demo-view { background: #d8d3cb; height: 100%; filter: grayscale(1); }
+.viewfinder video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.demo-view { background: #d8d3cb; height: 100%; }
 .view-note { position: absolute; inset: 0; display: grid; place-items: center; color: var(--cream); }
 .count {
   position: absolute; right: 12px; bottom: 4px;
@@ -199,7 +199,7 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
 .thumbs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; list-style: none; }
 .thumbs li { aspect-ratio: 436 / 349; display: grid; place-items: center; border-radius: 2px; background: rgba(30, 0, 5, .45); font-size: .8rem; overflow: hidden; }
 .thumbs li.current { box-shadow: 0 0 0 2.5px var(--gold); }
-.thumbs canvas { width: 100%; height: 100%; display: block; filter: grayscale(1) contrast(1.14); }
+.thumbs canvas { width: 100%; height: 100%; display: block; }
 @media (min-height: 730px) {
   .thumbs { grid-template-columns: repeat(4, 1fr); gap: 6px; width: min(100%, calc((100dvh - 590px) * 2)); min-width: 270px; margin-inline: auto; }
 }
