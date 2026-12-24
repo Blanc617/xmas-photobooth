@@ -1,4 +1,7 @@
+import type { Options } from "../types";
+
 interface Props {
+  options: Options;
   shots: ImageBitmap[];
   onNext: () => void;
 }

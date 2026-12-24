@@ -1,4 +1,4 @@
-import { Source, Options } from '../types';
+import type { Source, Options } from '../types';
 
 interface Props {
   shots: ImageBitmap[];

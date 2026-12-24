@@ -534,3 +534,30 @@ export function paperSwatch(paperId: string): string {
   }
   return url;
 }
+
+/** 화면 배경용 뜨개 한 코. 이어 붙여도 이음새가 없다. */
+export function knitTile(color: string): string {
+  const sw = 26, sh = 22, k = 2;
+  const c = makeCanvas(sw * k, sh * k);
+  const ctx = get2d(c);
+  ctx.scale(k, k);
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, sw, sh);
+  ctx.fillStyle = 'rgba(0,0,0,.16)';
+  ctx.fillRect(0, 0, sw, sh);
+  for (const y of [-sh, 0, sh]) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (const s of [-1, 1]) leg(ctx, sw / 2, y, sw, sh, s);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.07)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (const s of [-1, 1]) {
+      ctx.moveTo(sw / 2 + s * sw * 0.36, y + sh * 0.35);
+      ctx.quadraticCurveTo(sw / 2 + s * sw * 0.25, y + sh * 0.75, sw / 2 + s * sw * 0.1, y + sh * 1.05);
+    }
+    ctx.stroke();
+  }
+  return c.toDataURL('image/png');
+}

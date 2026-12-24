@@ -131,3 +131,13 @@ export function drawStrip(ctx: Ctx, input: StripInput, pixelScale: number, shado
   ctx.strokeRect(1, 1, STRIP_W - 2, STRIP_H - 2);
   ctx.restore();
 }
+
+/** 다 쓴 사진과 합성용 캔버스를 해제한다 */
+export function releasePhotos(photos: Photo[]) {
+  for (const p of photos) {
+    const hit = prepared.get(p);
+    if (hit) hit.canvas.width = hit.canvas.height = 0;
+    prepared.delete(p);
+    p.close();
+  }
+}
