@@ -370,20 +370,26 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
   gap: 1px;
 }
 .title-merry {
-  font-family: var(--font-en);
-  font-size: clamp(1.4rem, 5.5vw, 2rem);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  font-style: italic;
   color: var(--cream);
+  letter-spacing: .04em;
 }
 .title-mini {
-  font-family: var(--font-en);
-  font-size: clamp(2rem, 8vw, 2.8rem);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  font-weight: 700;
+  font-style: normal;
   color: var(--gold);
-  letter-spacing: .05em;
+  letter-spacing: .12em;
 }
 .title-xmas {
-  font-family: var(--font-en);
-  font-size: clamp(1.4rem, 5.5vw, 2rem);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  font-style: italic;
   color: var(--cream);
+  letter-spacing: .04em;
 }
 
 .entrance-actions {
