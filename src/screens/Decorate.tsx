@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { canvasSize } from '../compose/layout';
 import { paperSwatch } from '../compose/papers';
-import { loadStripFonts, renderComposite } from '../compose/render';
+import { EXPORT_SCALE, loadStripFonts, renderComposite } from '../compose/render';
+import { canvasToBlob, saveImage } from '../save';
 import { frames } from '../data/frames';
 import { papers } from '../data/papers';
 import type { Layout, Options, Source } from '../types';
@@ -75,6 +76,57 @@ const frameColors: Record<string, [string, string]> = {
 export default function Decorate({ shots, source, options, onOptionsChange, onReshoot, onRestart }: Props) {
   const set = (patch: Partial<Options>) => onOptionsChange({ ...options, ...patch });
   const single = shots.length <= 4;
+
+  // 저장본 미리 생성 (300ms 디바운스)
+  const [blob, setBlob] = useState<Blob | null>(null);
+  const [blobKey, setBlobKey] = useState('');
+  const [building, setBuilding] = useState(false);
+  const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
+  const [saveMsg, setSaveMsg] = useState<string | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const exportCanvas = useRef<HTMLCanvasElement | null>(null);
+
+  const optionsKey = JSON.stringify(options);
+
+  useEffect(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setBlob(null);
+    setBuilding(true);
+    timerRef.current = setTimeout(async () => {
+      try {
+        if (!exportCanvas.current) exportCanvas.current = document.createElement('canvas');
+        await loadStripFonts(options.message, options.memo);
+        renderComposite(exportCanvas.current, shots, options, EXPORT_SCALE);
+        const b = await canvasToBlob(exportCanvas.current);
+        setBlob(b);
+        setBlobKey(optionsKey);
+      } catch {
+        setBlob(null);
+      } finally {
+        setBuilding(false);
+      }
+    }, 300);
+    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shots, optionsKey]);
+
+  // fallbackUrl 해제
+  useEffect(() => () => { if (fallbackUrl) URL.revokeObjectURL(fallbackUrl); }, [fallbackUrl]);
+
+  const ready = blob !== null && blobKey === optionsKey && !building;
+
+  const handleSave = useCallback(async () => {
+    if (!blob) return;
+    setFallbackUrl(null);
+    setSaveMsg(null);
+    const result = await saveImage(blob);
+    if ('aborted' in result) return; // 공유 창만 닫은 것 — 아무것도 표시 안 함
+    if (result.ok) {
+      setSaveMsg(result.shared ? '사진 앱에서 저장을 선택해 주세요' : '갤러리의 Download 앨범을 확인하세요');
+    } else {
+      setFallbackUrl(result.fallback);
+    }
+  }, [blob]);
 
   const segment = <K extends keyof Options>(key: K, items: [Options[K], string, boolean?][]) =>
     items.map(([value, name, disabled]) => (
@@ -159,9 +211,27 @@ export default function Decorate({ shots, source, options, onOptionsChange, onRe
         </div>
       </div>
 
+      {fallbackUrl && (
+        <div className="fallback-save" role="alert">
+          <p>사진을 길게 눌러 저장하세요</p>
+          <img src={fallbackUrl} alt="저장할 사진" />
+        </div>
+      )}
+
+      {saveMsg && (
+        <div className="save-msg" role="status" onClick={() => setSaveMsg(null)}>
+          <p>{saveMsg}</p>
+        </div>
+      )}
+
       <div className="savebar">
-        {/* 5단계에서 저장 기능을 연결한다 */}
-        <button type="button" className="btn btn-save" disabled>저장 준비 중</button>
+        <button
+          type="button" className="btn btn-save"
+          disabled={!ready}
+          onClick={handleSave}
+        >
+          {building ? '준비 중…' : ready ? '저장하기' : '준비 중…'}
+        </button>
       </div>
     </main>
   );
