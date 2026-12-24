@@ -5,7 +5,7 @@ import { EXPORT_SCALE, loadStripFonts, renderComposite } from '../compose/render
 import { canvasToBlob, saveImage } from '../save';
 import { frames } from '../data/frames';
 import { papers } from '../data/papers';
-import type { Layout, Options, Source } from '../types';
+import type { Options, Source } from '../types';
 
 interface Props {
   shots: ImageBitmap[];
@@ -75,7 +75,7 @@ const frameColors: Record<string, [string, string]> = {
 
 export default function Decorate({ shots, source, options, onOptionsChange, onReshoot, onRestart }: Props) {
   const set = (patch: Partial<Options>) => onOptionsChange({ ...options, ...patch });
-  const single = shots.length <= 4;
+
 
   // 저장본 미리 생성 (300ms 디바운스)
   const [blob, setBlob] = useState<Blob | null>(null);
@@ -171,10 +171,6 @@ export default function Decorate({ shots, source, options, onOptionsChange, onRe
         <Group label="비율" className="segment">
           {segment('ratio', [['9:16', '스토리 9:16'], ['4:5', '피드 4:5']])}
         </Group>
-        <Group label="구성" className="segment">
-          {segment('layout', [['1', '1번 줄'], ['2', '2번 줄', single], ['both', '2줄 함께', single]] as [Layout, string, boolean?][])}
-        </Group>
-
         <section className="field texts">
           <label>
             <span>문구</span>
