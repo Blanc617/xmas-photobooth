@@ -70,27 +70,35 @@ const art: Record<number, () => string> = {
   1: () => flake(30, 28, 8) + flake(64, 16, 5) + flake(150, 22, 7) + flake(178, 52, 5) + flake(16, 66, 4)
     + body(R, Y) + head('up', 'open', -9) + both('M60 130L34 138L30 112', 13, R)
     + palm(29, 98, -14) + palm(171, 98, 14, -1),
-  2: () => body(G, R) + head('happy', 'smile', 0, `<circle cx="100" cy="71" r="5.5" fill="#D43B3F" stroke="${INK}" stroke-width="2"/>`)
-    + both('M58 128L36 88L62 48', 13, G) + palm(68, 34, -16, 1, 1.05) + palm(132, 34, 16, -1, 1.05),
+  2: () => body(G, Y) + head('happy', 'smile', -6)
+    + tube('M58 130L62 148', 13, G)
+    + tube('M142 130L154 84', 13, G)
+    + line('M154 84L144 36M154 84L168 40', 10) + line('M154 84L144 36M154 84L168 40', 4.5, SKIN)
+    + `<circle cx="154" cy="84" r="12" fill="${SKIN}" stroke="${INK}" stroke-width="2.6"/>`
+    + line('M140 148l-6-10M168 148l6-10', 2, Y),
   3: () => body(B, Y) + head('closed', 'none', 0)
     + both('M58 136L62 118L84 96', 13, B)
     + `<path d="M100 74c-10 0-17 7-17 16 0 7 6 11 17 11s17-4 17-11c0-9-7-16-17-16z" fill="${SKIN}" stroke="${INK}" stroke-width="2.6"/>`
     + line('M100 75v25M90 80l-3 8M110 80l3 8', 2)
     + line('M128 62q9-7 17 0t17 0M133 76q8-6 15 0t15 0M126 48q7-6 13 0t13 0', 2.6, '#8FB0CC'),
-  4: () => body(R, G) + head('dot', 'big', 0) + both('M58 126L42 132L48 124', 15, R)
-    + palm(48, 122, -10, 1, 1.75) + palm(152, 122, 10, -1, 1.75),
-  5: () => body(G, Y) + head('wink', 'smile', 3)
-    + tube('M142 132L148 112L116 98', 13, G)
-    + line('M103 92L101 72', 8.6) + line('M103 92L101 72', 4, SKIN) + fist(107, 96)
-    + line('M136 52l8-6M139 62l10-1M130 43l4-9', 2.4, Y),
+  4: () => body(R, G) + head('happy', 'big', 0)
+    + tube('M58 128L62 110L80 100', 13, R) + tube('M142 128L138 110L120 100', 13, R)
+    + `<path d="M100 118C85 104 89 88 100 97c11-9 15 7 0 21z" fill="none" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>`
+    + `<path d="M100 118C85 104 89 88 100 97c11-9 15 7 0 21z" fill="#C93A44" stroke="${SKIN}" stroke-width="5" stroke-linejoin="round"/>`
+    + fist(80, 100) + fist(120, 100),
+  5: () => body(B, R) + head('happy', 'smile', 0)
+    + tube('M58 130L60 110L78 94', 13, B) + line('M78 94L80 70', 9) + line('M78 94L80 70', 4, SKIN) + fist(82, 92)
+    + tube('M142 130L140 110L122 94', 13, B) + line('M122 94L120 70', 9) + line('M122 94L120 70', 4, SKIN) + fist(118, 92),
   6: () => body('#EFE1C6', R) + head('happy', 'smile', 0)
     + both('M56 152L52 122L70 100', 13, '#EFE1C6') + palm(69, 90, -14, 1, 1.05) + palm(131, 90, 14, -1, 1.05)
     + line('M36 58l3 6 6 1-5 4 2 7-6-4-6 4 2-7-5-4 6-1zM164 58l3 6 6 1-5 4 2 7-6-4-6 4 2-7-5-4 6-1z', 2, Y),
-  7: () => body(R, B) + head('happy', 'big', 4) + tube('M58 130L48 156', 13, R)
-    + tube('M142 130L166 114L160 76', 13, R)
-    + `<path d="M146 38h26v28q0 6-6 6h-14q-6 0-6-6z" fill="${Y}" stroke="${INK}" stroke-width="2.6"/>`
-    + line('M172 44q12 0 12 10t-12 10', 3) + `<path d="M143 40q3-10 10-6 5-8 11-1 9-2 11 7z" fill="#FFFDF6" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`
-    + fist(150, 62) + line('M134 28l-6-7M158 20v-9M180 26l6-7', 2.4, Y),
+  7: () => body(R, B) + head('happy', 'big', 5)
+    + tube('M58 130L56 148', 13, R)
+    + tube('M142 130L158 96', 13, R)
+    + `<rect x="146" y="68" width="24" height="22" rx="5" fill="${SKIN}" stroke="${INK}" stroke-width="2.6"/>`
+    + tube('M146 74L140 50', 11, SKIN)
+    + line('M150 68v20M157 66v22M163 68v20', 1.8)
+    + line('M172 42l5-9M182 56l9-3M174 68l9 3', 2.2, Y),
   8: () => body(B, R) + head('happy', 'big', 0) + both('M56 138L58 150L80 136', 13, B)
     + `<path d="M100 150C74 134 78 112 91 112c6 0 9 5 9 9 0-4 3-9 9-9 13 0 17 22-9 38z" fill="none" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>
        <path d="M100 150C74 134 78 112 91 112c6 0 9 5 9 9 0-4 3-9 9-9 13 0 17 22-9 38z" fill="#C93A44" stroke="${SKIN}" stroke-width="7" stroke-linejoin="round"/>`
