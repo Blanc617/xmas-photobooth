@@ -145,9 +145,8 @@ export default function Decorate({ shots, source, options, onOptionsChange, onRe
       <div className="controls">
         <Group label="배경지" className="papers">
           {papers.map((p) => (
-            <button key={p.id} type="button" aria-pressed={options.paperId === p.id} onClick={() => set({ paperId: p.id })}>
+            <button key={p.id} type="button" aria-pressed={options.paperId === p.id} aria-label={p.name} onClick={() => set({ paperId: p.id })}>
               <img src={paperSwatch(p.id)} alt="" />
-              <span>{p.name}</span>
             </button>
           ))}
         </Group>
