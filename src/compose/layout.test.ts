@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { getStripPlacements, canvasSize, STRIP_W, STRIP_H } from './layout';
+import {
+  getStripPlacements, canvasSize, coverCrop, STRIP_W, STRIP_H, PHOTO_W, PHOTO_H, PHOTO_X, PHOTO_Y, PHOTO_GAP, FOOTER_H,
+} from './layout';
 
 const ratios = ['9:16', '4:5'] as const;
 const layouts = ['1', '2', 'both'] as const;
@@ -37,11 +39,10 @@ describe('getStripPlacements', () => {
           const sh = STRIP_H * p.scale;
           const bounds = rotatedBounds(p.x, p.y, sw, sh, p.angle);
 
-          const margin = 100;
-          expect(bounds.minX).toBeGreaterThan(-margin);
-          expect(bounds.maxX).toBeLessThan(w + margin);
-          expect(bounds.minY).toBeGreaterThan(-margin);
-          expect(bounds.maxY).toBeLessThan(h + margin);
+          expect(bounds.minX).toBeGreaterThanOrEqual(0);
+          expect(bounds.maxX).toBeLessThanOrEqual(w);
+          expect(bounds.minY).toBeGreaterThanOrEqual(0);
+          expect(bounds.maxY).toBeLessThanOrEqual(h);
         }
       });
 
@@ -50,11 +51,31 @@ describe('getStripPlacements', () => {
           const placements = getStripPlacements(ratio, layout);
           expect(placements.length).toBe(2);
           const [a, b] = placements;
-          const aRight = a.x + STRIP_W * a.scale;
-          const bLeft = b.x;
-          expect(aRight).toBeLessThanOrEqual(bLeft + 1);
+          // 기울어진 상태의 바깥 경계끼리 비교한다
+          const box = (p: typeof a) => rotatedBounds(p.x, p.y, STRIP_W * p.scale, STRIP_H * p.scale, p.angle);
+          expect(box(a).maxX).toBeLessThan(box(b).minX);
         });
       }
     }
+  }
+});
+
+describe('strip geometry', () => {
+  it('사진 4장과 여백이 사진줄 크기와 정확히 맞는다', () => {
+    expect(PHOTO_X * 2 + PHOTO_W).toBe(STRIP_W);
+    expect(PHOTO_Y + PHOTO_H * 4 + PHOTO_GAP * 3 + FOOTER_H).toBe(STRIP_H);
+  });
+});
+
+describe('coverCrop', () => {
+  for (const [sw, sh] of [[1920, 1080], [1080, 1920], [436, 349]]) {
+    it(`${sw}x${sh}: 비율을 지키며 가운데를 자른다`, () => {
+      const c = coverCrop(sw, sh, PHOTO_W, PHOTO_H);
+      expect(c.w / c.h).toBeCloseTo(PHOTO_W / PHOTO_H, 5);
+      expect(c.x).toBeGreaterThanOrEqual(-1e-9);
+      expect(c.y).toBeGreaterThanOrEqual(-1e-9);
+      expect(c.x * 2 + c.w).toBeCloseTo(sw, 5);
+      expect(c.y * 2 + c.h).toBeCloseTo(sh, 5);
+    });
   }
 });
