@@ -63,6 +63,40 @@ export default function Entrance({ isDemo, busy, onEnter, onFiles }: Props) {
         ))}
       </div>
 
+      {/* 상단 타이틀 */}
+      <div className="entrance-header" aria-label="Merry Mini Christmas">
+        {/* 왼쪽 — 루돌프 뿔 */}
+        <svg className="deco deco-left" viewBox="0 0 60 54" aria-hidden="true">
+          {/* 뿔 */}
+          <path d="M38 50 Q30 30 20 20 Q12 10 8 4" stroke="#8B4513" strokeWidth="3.5" fill="none" strokeLinecap="round"/>
+          <path d="M20 20 Q10 18 4 22" stroke="#8B4513" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+          <path d="M26 32 Q16 32 10 38" stroke="#8B4513" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+          <path d="M8 4 Q2 6 2 12" stroke="#8B4513" strokeWidth="2" fill="none" strokeLinecap="round"/>
+          <path d="M8 4 Q14 2 16 8" stroke="#8B4513" strokeWidth="2" fill="none" strokeLinecap="round"/>
+          {/* 루돌프 코 */}
+          <circle cx="40" cy="50" r="5" fill="#e84040" opacity="0.9"/>
+          <circle cx="38" cy="48" r="1.5" fill="white" opacity="0.5"/>
+        </svg>
+
+        <h1 className="entrance-title-main">
+          <span className="title-merry">Merry</span>
+          <span className="title-mini">MINI</span>
+          <span className="title-xmas">Christmas</span>
+        </h1>
+
+        {/* 오른쪽 — 산타 모자 */}
+        <svg className="deco deco-right" viewBox="0 0 60 54" aria-hidden="true">
+          {/* 모자 본체 */}
+          <path d="M14 38 Q22 10 32 4" stroke="#C8102E" strokeWidth="4" fill="none" strokeLinecap="round"/>
+          <path d="M14 38 Q28 36 44 40" stroke="#C8102E" strokeWidth="4" fill="none" strokeLinecap="round"/>
+          {/* 모자 흰 띠 */}
+          <path d="M12 40 Q28 37 46 42" stroke="white" strokeWidth="5" fill="none" strokeLinecap="round"/>
+          <path d="M12 42 Q28 39 46 44" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/>
+          {/* 모자 꼭대기 방울 */}
+          <circle cx="32" cy="4" r="5" fill="white"/>
+        </svg>
+      </div>
+
       {/* 포토부스 구조 */}
       <div className="booth-wrap">
         <svg className="booth-svg" viewBox="0 0 280 420" aria-hidden="true">
@@ -174,9 +208,6 @@ export default function Entrance({ isDemo, busy, onEnter, onFiles }: Props) {
           aria-label="포토부스에 들어가기"
         />
       </div>
-
-      {/* 타이틀 */}
-      <h1 className="entrance-title">Christmas Photo Booth</h1>
 
       {/* 버튼 영역 */}
       <div className="entrance-actions">

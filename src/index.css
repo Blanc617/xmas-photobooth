@@ -350,13 +350,40 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
 }
 .curtain-btn:focus-visible { outline: 2px solid var(--gold); }
 
-.entrance-title {
+/* 상단 타이틀 헤더 */
+.entrance-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0 8px;
+  flex-shrink: 0;
+}
+.deco { width: 52px; flex-shrink: 0; }
+
+.entrance-title-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  gap: 1px;
+}
+.title-merry {
   font-family: var(--font-en);
-  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  font-size: clamp(1.4rem, 5.5vw, 2rem);
+  color: var(--cream);
+}
+.title-mini {
+  font-family: var(--font-en);
+  font-size: clamp(2rem, 8vw, 2.8rem);
   color: var(--gold);
-  text-align: center;
-  margin: 12px 0 4px;
-  line-height: 1.2;
+  letter-spacing: .05em;
+}
+.title-xmas {
+  font-family: var(--font-en);
+  font-size: clamp(1.4rem, 5.5vw, 2rem);
+  color: var(--cream);
 }
 
 .entrance-actions {
