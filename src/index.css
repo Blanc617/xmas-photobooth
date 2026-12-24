@@ -319,7 +319,8 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
   background: var(--navy);
   align-items: center;
   justify-content: flex-start;
-  padding-top: 20px;
+  padding-top: 10px;
+  gap: 4px;
   overflow: hidden;
 }
 
@@ -342,6 +343,7 @@ button:focus-visible, input:focus-visible, [role='dialog']:focus-visible { outli
   position: relative;
   width: min(280px, 72vw);
   flex-shrink: 0;
+  margin-top: -6px;
 }
 .booth-svg { width: 100%; height: auto; display: block; }
 
