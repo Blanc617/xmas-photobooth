@@ -1,0 +1,111 @@
+@import '@fontsource/pinyon-script/400.css';
+@import '@fontsource/gowun-batang/400.css';
+@import '@fontsource/gowun-batang/700.css';
+@import '@fontsource/nanum-pen-script/400.css';
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --wine: #7E1620;
+  --green: #1D4334;
+  --navy: #16243D;
+  --cream: #F6ECD9;
+  --gold: #D9AE5F;
+  --dark: #3A1A17;
+  --font-en: 'Pinyon Script', cursive;
+  --font-ko: 'Gowun Batang', serif;
+  --font-memo: 'Nanum Pen Script', cursive;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-ko);
+  color: var(--cream);
+  background: var(--navy);
+  -webkit-font-smoothing: antialiased;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.landscape-warning {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--font-ko);
+  font-size: 1.1rem;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 9999;
+  padding: 2rem;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .landscape-warning { display: flex; }
+}
+
+@media (min-width: 600px) {
+  #root {
+    display: flex;
+    justify-content: center;
+  }
+  .screen {
+    max-width: 480px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+  }
+}
+
+.btn {
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-ko);
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--dark);
+  font-weight: 700;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--cream);
+  border: 1.5px solid var(--cream);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
